@@ -1,0 +1,14 @@
+# SU2 grids (download with pipeline/tools/get_grid.py)
+*.su2
+# SU2 run outputs (large)
+runs/
+test_runs/
+*_runs/
+*.dat
+*.vtu
+pipeline/results*.csv
+pipeline/STOP
+STOP
+# Python
+__pycache__/
+*.pyc

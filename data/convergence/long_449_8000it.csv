@@ -1,0 +1,4 @@
+case_id,mach,aoa,grid,status,iterations,CL,CD,CMz,rms_rho,nonphysical_states,wall_time_min,flags,finished_at
+M0.300_A+06.00,0.3000,6.000,n0012_449-129.su2,max_iter,8000,0.695542,0.009909,-0.002883,-7.48,0,30.4,hit iteration cap,2026-11-24 00:36
+M0.450_A+06.00,0.4500,6.000,n0012_449-129.su2,max_iter,8000,0.747318,0.010199,-0.006303,-7.53,0,30.8,hit iteration cap,2026-11-24 00:36
+M0.600_A+06.00,0.6000,6.000,n0012_449-129.su2,max_iter,8000,0.810561,0.020447,-0.026585,-7.62,0,30.6,hit iteration cap,2026-11-24 00:36

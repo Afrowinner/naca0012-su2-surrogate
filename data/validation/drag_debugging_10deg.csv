@@ -1,0 +1,6 @@
+step,setup,grid,CL,CD,drag_error_vs_nasa_pct
+1,Own C-mesh (coarse) with slope limiter,own 47k cells,1.058,0.01726,40.2
+2,Own C-mesh (medium) with slope limiter,own 104k cells,1.0843,0.01458,18.4
+3,NASA grid with the same settings,NASA 449x129,1.106,0.01423,15.6
+4,NASA grid without slope limiter,NASA 449x129,1.0955,0.01351,9.7
+5,NASA fine grid without slope limiter,NASA 897x257,1.1015,0.01276,3.7
