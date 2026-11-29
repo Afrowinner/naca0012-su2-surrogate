@@ -59,6 +59,8 @@ RESULT_FIELDS = ["case_id", "mach", "aoa", "re", "grid", "status", "iterations",
 OUTPUT_DEFAULT = "(RESTART, SURFACE_CSV, SURFACE_PARAVIEW)"
 OUTPUT_FULL = "(RESTART, PARAVIEW, SURFACE_PARAVIEW, SURFACE_CSV)"
 
+DONE = ("completed", "converged", "max_iter")   # statuses that count as finished
+
 HIGH_DRAG = 0.03   # CD above this at the end of a run is flagged "high drag - likely separated"
 
 # Scales used to measure "nearest finished case" for warm starts
@@ -293,7 +295,9 @@ def prepare_folder(case, args, template_text, results):
     freq = write_freq(template_text)
     hist = os.path.join(folder, "history.csv")
     restart = os.path.join(folder, "restart_flow.dat")
-    if args.fixed_iter and not args.rerun and freq > 0 and os.path.exists(hist) and os.path.exists(restart):
+    failed_before = case["id"] in results and results[case["id"]].get("status") not in DONE
+    if (args.fixed_iter and not args.rerun and not failed_before and freq > 0
+            and os.path.exists(hist) and os.path.exists(restart)):
         last = last_history_row(folder)
         try:
             ran = int(float(last["Inner_Iter"])) + 1 if last else 0
@@ -414,9 +418,10 @@ def main():
             sys.exit("mpiexec not found. Install MS-MPI, or use --np 1.")
 
     results = read_results(args.results)
-    todo = [c for c in cases if args.rerun or c["id"] not in results]
+    # finished cases are skipped; cases that failed (for example after a power cut) are retried
+    todo = [c for c in cases if args.rerun or results.get(c["id"], {}).get("status") not in DONE]
     os.makedirs(args.runs_dir, exist_ok=True)
-    print(f"{len(cases)} cases: {len(todo)} to run, {len(cases) - len(todo)} already in "
+    print(f"{len(cases)} cases: {len(todo)} to run, {len(cases) - len(todo)} already finished in "
           f"{os.path.basename(args.results)}")
     print(f"{args.jobs} at a time, {args.np} cores each, grid {os.path.basename(args.grid)}"
           + (", warm starts on" if args.warm_start else "") + f". Results: {args.results}")
